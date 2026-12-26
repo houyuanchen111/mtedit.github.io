@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MTEdit · Multi-Turn Image Editing Benchmark</title>
+    <meta
+      name="description"
+      content="Explore Step-wise Detailed and Short rankings, five editing metrics and visual comparisons across eight turns."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link
+      rel="preload"
+      href="assets/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css?v=compare-2" />
+    <script src="app.js?v=compare-2" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <button
+          class="mobile icon"
+          id="menu"
+          aria-label="Open filters"
+        ></button>
+        <a class="logo" href="./"><img src="mark.svg" alt="" />MTEdit</a>
+        <nav id="nav"></nav>
+        <button id="method"></button>
+        <button id="download" class="outline"></button>
+      </div>
+    </header>
+    <div class="workspace">
+      <div id="shade"></div>
+      <aside id="side"></aside>
+      <main>
+        <div class="track-label">
+          Step-wise
+          <div id="variants" role="group" aria-label="Prompt version">
+            <button data-variant="detailed" disabled>Detailed</button>
+            <button data-variant="short" disabled>Short</button>
+          </div>
+        </div>
+        <div id="view"><div class="loading">Loading benchmark…</div></div>
+        <footer>
+          <span>MTEdit &nbsp;·&nbsp; Multi-Turn Image Editing Benchmark</span
+          ><a href="#methodology">Scoring methodology</a>
+        </footer>
+      </main>
+    </div>
+    <dialog id="modal"></dialog>
+  </body>
+</html>
