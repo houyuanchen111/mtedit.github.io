@@ -4,6 +4,7 @@ const cases = [
   ["case-020", "City buses"],
   ["case-023", "Boathouse"],
 ];
+const initialModel = new URLSearchParams(location.search).get("model");
 const state = {
   index: 0, step: 1,
   models: ["sensenova_u15_mt_forcing_v01", "sensenova_u1_5"],
@@ -12,6 +13,11 @@ const tables = new Map();
 const asset = (id) => "assets/compare/" + id;
 
 export function mount(root, { data, icon, esc, brand, show, fmt, metrics }) {
+  if (!state.initialized) {
+    if (data.models.some(m => m.id === initialModel) && initialModel !== state.models[0])
+      state.models[1] = initialModel;
+    state.initialized = true;
+  }
   const variant = data.variant.toLowerCase();
   const models = [...data.models].sort((a, b) => a.name.localeCompare(b.name));
   const name = (id) => models.find(m => m.id === id).name;
@@ -137,7 +143,7 @@ export function mount(root, { data, icon, esc, brand, show, fmt, metrics }) {
 
   async function openCase() {
     pending?.abort();
-    const url = current() + "/scores.json";
+    const url = current() + "/scores.json?v=ig46-1227";
     table = tables.get(url);
     local(".score-retry")?.remove();
     update();
