@@ -143,7 +143,7 @@ export function mount(root, { data, icon, esc, brand, show, fmt, metrics }) {
 
   async function openCase() {
     pending?.abort();
-    const url = current() + "/scores.json?v=ig46-1227";
+    const url = current() + "/scores.json?v=q35-0102";
     table = tables.get(url);
     local(".score-retry")?.remove();
     update();

@@ -219,7 +219,7 @@ function checks() {
 const title = () => `Step-wise · ${d.variant}`;
 const variantKey = () => new URL(location).searchParams.get("variant") === "short" ? "short" : "detailed";
 const variants = new Map();
-const dataFile = (type, key) => `${type}${key === "short" ? "_short" : ""}.json?v=ig46-1227`;
+const dataFile = (type, key) => `${type}${key === "short" ? "_short" : ""}.json?v=q35-0102`;
 async function dataset(key) {
   if (!variants.has(key)) {
     const res = await fetch(dataFile("benchmark", key));
@@ -282,7 +282,7 @@ function content() {
     root.id = "compare-view";
     $("#view").replaceChildren(root);
     root.textContent = "Loading comparison…";
-    import("./compare.js?v=ig46-1227").then(({mount}) => {
+    import("./compare.js?v=q35-0102").then(({mount}) => {
       if (root.isConnected) unmountCompare = mount(root, {data: d, icon, esc, brand, show, fmt, metrics});
     }).catch(err => {
       console.error(err);
